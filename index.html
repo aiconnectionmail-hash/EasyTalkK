@@ -28,7 +28,13 @@
     <!-- PDF.js для отрисовки слайдов в полноэкранном плеере -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #ffffff; color: #1e293b; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #ffffff; 
+            color: #1e293b;
+            user-select: none;
+            -webkit-user-select: none;
+        }
         :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 
         #playerBox:fullscreen,
@@ -114,10 +120,15 @@
         #viewerContainer canvas {
             box-shadow: 0 4px 16px rgba(0,0,0,0.3);
             border-radius: 4px;
+            pointer-events: none;
+        }
+
+        @media print {
+            body { display: none !important; }
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col" oncontextmenu="return false;" ondragstart="return false;">
 
     <!-- Шапка сайта -->
     <header class="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-xs">
@@ -163,7 +174,7 @@
     </footer>
 
     <!-- Модальное окно плеера -->
-    <div id="viewModal" class="fixed inset-0 bg-gray-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-6 hidden">
+    <div id="viewModal" class="fixed inset-0 bg-gray-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-6 hidden" oncontextmenu="return false;">
         <div id="playerBox" class="bg-gray-900 rounded-2xl max-w-5xl w-full h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-brand-700/50">
             
             <div id="playerHeader" class="bg-gray-800 px-4 py-3 flex items-center justify-between border-b border-gray-700">
@@ -172,12 +183,9 @@
                     <p id="viewDesc" class="text-[11px] text-gray-400 truncate"></p>
                 </div>
                 <div class="flex items-center space-x-2 flex-shrink-0">
-                    <button onclick="toggleFullscreen()" class="px-3 py-1.5 bg-gray-700 hover:bg-gray-600 text-white text-xs font-medium rounded-lg transition">
+                    <button onclick="toggleFullscreen()" class="px-3 py-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-medium rounded-lg transition">
                         Показ
                     </button>
-                    <a id="viewDownloadBtn" download target="_blank" class="px-3 py-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-medium rounded-lg transition">
-                        Скачать
-                    </a>
                     <button onclick="closeViewModal()" class="text-gray-400 hover:text-white px-2 py-1 rounded-lg hover:bg-gray-700 transition">✕</button>
                 </div>
             </div>
@@ -199,7 +207,7 @@
                     <span id="pageIndicator" class="text-xs font-medium text-gray-300 min-w-[50px] text-center">1 из 1</span>
                     <button onclick="nextPresInFolder()" class="px-2.5 py-1 rounded bg-gray-700 hover:bg-gray-600 text-white text-xs transition">Вперед</button>
                 </div>
-                <div class="text-[11px] text-gray-400">Презентации</div>
+                <div class="text-[11px] text-gray-400">Только просмотр</div>
             </div>
 
         </div>
@@ -209,6 +217,14 @@
         if (window['pdfjsLib']) {
             pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
         }
+
+        // Защита от горячих клавиш сохранения и печати
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && ['s', 'S', 'p', 'P', 'u', 'U'].includes(e.key)) {
+                e.preventDefault();
+                return false;
+            }
+        });
 
         const folders = [
             {
@@ -246,6 +262,22 @@
                         fileSize: "PDF",
                         date: "2026",
                         url: "https://raw.githubusercontent.com/aiconnectionmail-hash/EasyTalkK/main/Lesson%2015.%20Beginner_compressed.pdf"
+                    },
+                    {
+                        id: 116,
+                        title: "lesson 16",
+                        desc: "Презентация урока",
+                        fileSize: "PDF",
+                        date: "2026",
+                        url: "https://raw.githubusercontent.com/aiconnectionmail-hash/EasyTalkK/main/Beginner_Lesson_16_compressed.pdf"
+                    },
+                    {
+                        id: 117,
+                        title: "lesson 17",
+                        desc: "Презентация урока",
+                        fileSize: "PDF",
+                        date: "2026",
+                        url: "https://raw.githubusercontent.com/aiconnectionmail-hash/EasyTalkK/main/Beginner_Lesson_17_compressed.pdf"
                     },
                     {
                         id: 122,
@@ -302,12 +334,28 @@
                         url: "https://raw.githubusercontent.com/aiconnectionmail-hash/EasyTalkK/main/Lesson%2013.%20Elementary%20_compressed.pdf"
                     },
                     {
+                        id: 214,
+                        title: "lesson 14",
+                        desc: "Презентация урока",
+                        fileSize: "PDF",
+                        date: "2026",
+                        url: "https://raw.githubusercontent.com/aiconnectionmail-hash/EasyTalkK/main/Elementary_Lesson_14_compressed.pdf"
+                    },
+                    {
                         id: 215,
                         title: "lesson 15",
                         desc: "Презентация урока",
                         fileSize: "PDF",
                         date: "2026",
                         url: "https://raw.githubusercontent.com/aiconnectionmail-hash/EasyTalkK/main/Lesson_15_Elementary.pptx_compressed.pdf"
+                    },
+                    {
+                        id: 219,
+                        title: "lesson 19",
+                        desc: "Презентация урока",
+                        fileSize: "PDF",
+                        date: "2026",
+                        url: "https://raw.githubusercontent.com/aiconnectionmail-hash/EasyTalkK/main/Elementary_Lesson_19_compressed.pdf"
                     }
                 ]
             },
@@ -330,6 +378,14 @@
                         fileSize: "PDF",
                         date: "2026",
                         url: "https://raw.githubusercontent.com/aiconnectionmail-hash/EasyTalkK/main/lesson%202_compressed.pdf"
+                    },
+                    {
+                        id: 306,
+                        title: "lesson 6",
+                        desc: "Презентация урока",
+                        fileSize: "PDF",
+                        date: "2026",
+                        url: "https://raw.githubusercontent.com/aiconnectionmail-hash/EasyTalkK/main/PreIntermediate_Lesson_6_compressed.pdf"
                     },
                     {
                         id: 324,
@@ -368,6 +424,22 @@
                         fileSize: "PDF",
                         date: "2026",
                         url: "https://raw.githubusercontent.com/aiconnectionmail-hash/EasyTalkK/main/Intermediate_Lesson_3_compressed.pdf"
+                    },
+                    {
+                        id: 404,
+                        title: "lesson 4",
+                        desc: "Презентация урока",
+                        fileSize: "PDF",
+                        date: "2026",
+                        url: "https://raw.githubusercontent.com/aiconnectionmail-hash/EasyTalkK/main/Lesson_4._Intermediatepdf_compressed.pdf"
+                    },
+                    {
+                        id: 406,
+                        title: "lesson 6 (Job Interview)",
+                        desc: "Презентация урока",
+                        fileSize: "PDF",
+                        date: "2026",
+                        url: "https://raw.githubusercontent.com/aiconnectionmail-hash/EasyTalkK/main/Intermediate_Lesson_06_Job_Interview_compressed.pdf"
                     }
                 ]
             }
@@ -413,7 +485,6 @@
             document.getElementById('viewTitle').textContent = pres.title;
             document.getElementById('viewDesc').textContent = pres.desc || pres.fileSize;
             document.getElementById('pageIndicator').textContent = `${currentPresIndex + 1} из ${currentPresList.length}`;
-            document.getElementById('viewDownloadBtn').href = pres.url;
 
             const container = document.getElementById('viewerContainer');
             container.innerHTML = `<div class="flex flex-col items-center justify-center h-full text-gray-400 text-xs gap-3"><div id="pdfSpinner"></div><span>Загрузка...</span></div>`;
@@ -552,7 +623,7 @@
         function closeViewModal() {
             if (document.fullscreenElement || document.webkitFullscreenElement) {
                 if (document.exitFullscreen) document.exitFullscreen();
-                else if (document.webkitExitFullscreen) document.exitFullscreen();
+                else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
             }
             document.getElementById('viewModal').classList.add('hidden');
             document.getElementById('viewerContainer').innerHTML = '';
